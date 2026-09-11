@@ -1,0 +1,57 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Source Serif 4", serif;
+  background: #241509;
+}
+
+.jd-display {
+  font-family: "Playfair Display", serif;
+}
+
+.jd-fade {
+  animation: jdFadeIn 0.6s ease both;
+}
+@keyframes jdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jd-pop {
+  animation: jdPop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes jdPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jd-role-btn {
+  transition: transform 0.12s ease;
+  cursor: pointer;
+}
+.jd-role-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #4a3a24;
+  opacity: 0.7;
+}
