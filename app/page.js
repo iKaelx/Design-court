@@ -75,12 +75,17 @@ export default function Home() {
       state.players.push({ id: playerId, name: name.trim(), role: null });
 
       const { error: dbError } = await supabase.from("rooms").insert({ code: roomCode, state });
-      if (dbError) throw dbError;
+      if (dbError) {
+        if (dbError.code === "PGRST205") {
+          throw new Error("The rooms table is missing. Run sql/schema.sql in Supabase SQL Editor.");
+        }
+        throw dbError;
+      }
 
       savePlayer(playerId, name.trim());
       router.push(`/room/${roomCode}`);
     } catch (e) {
-      setError("Couldn't open the courthouse. Check your Supabase setup and try again.");
+      setError(e.message || "Couldn't open the courthouse. Check your Supabase setup and try again.");
     } finally {
       setBusy(false);
     }
