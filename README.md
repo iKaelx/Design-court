@@ -1,9 +1,21 @@
-# Judge the Design
+# ⚖️ Judge the Design
 
-A courtroom game for arguing about designs with friends: a judge, a
-prosecution, a defense, and a jury that votes. Play it over a normal
-voice call (phone, Discord, Zoom) while this app keeps everyone's
-screen in sync.
+Put any design on trial. Judge the Design is a party game where friends argue it out in a virtual courtroom. Talk over any voice call while the app keeps everyone's screen in sync.
+
+# How it works
+- 🏛️ Open a courthouse and share the 4-letter case code
+- 🎭 Pick a role: Judge, Prosecution, Defense or Juror (unlimited jurors)
+- 📁 File a case: the judge names and describes the design
+- 🗣️ Argue: prosecution and defense make their cases over your call
+- 🗳️ Vote: jurors choose Good or Bad, with an optional one-line reason
+- 🔨 Verdict: Acclaimed, Condemned or Hung Jury
+# Features
+Real-time sync across devices with Supabase Realtime
+No sign-up needed, just join with a room code
+Easy to deploy on Vercel
+Tech stack
+
+Next.js 14 · React 18 · Supabase (Postgres + Realtime)
 
 ## 1. Create the Supabase project
 
